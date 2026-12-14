@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Ev qiymətləri proqnoz paneli"
+description = "Bakıda ev xüsusiyyətlərinə əsasən nümunə qiymət təxmini, ssenarilər, təsir analizi və CSV dataset təqdim edən Azərbaycan dilli universitet demo paneli."
+version = "1.0.0"
+id = "artifacts/ev-qiymetleri"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18226
+
+[services.development]
+run = "pnpm --filter @workspace/ev-qiymetleri run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ev-qiymetleri", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ev-qiymetleri/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18226"
+BASE_PATH = "/"

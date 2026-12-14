@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "pnpm --filter @workspace/ev-qiymetleri... install --frozen-lockfile",
+  "buildCommand": "PORT=5173 BASE_PATH=/ pnpm --filter @workspace/ev-qiymetleri run build",
+  "outputDirectory": "artifacts/ev-qiymetleri/dist/public"
+}
